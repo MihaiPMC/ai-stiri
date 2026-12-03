@@ -48,10 +48,9 @@ Asigură-te că ai instalat:
 *   Un editor de cod (ex. Visual Studio 2022, VS Code, JetBrains Rider)
 
 ### 2. Clonare Proiect
-Clonează repository-ul în folderul dorit:
+După clonare, intră în directorul aplicației:
 ```bash
-git clone https://github.com/MihaiPMC/ProiectDAW.git
-cd ProiectDAW/ProiectDAW
+cd ProiectDAW
 ```
 
 ### 3. Configurare Variabile de Mediu (.env)
@@ -68,11 +67,12 @@ Proiectul este configurat să folosească **SQLite**. Fișierul bazei de date `a
 
 Dacă este prima dată când rulezi proiectul, aplică migrațiile pentru a crea baza de date:
 ```bash
+dotnet tool install --global dotnet-ef --version '9.*' # dacă nu ai deja dotnet-ef 9
 dotnet ef database update
 ```
 
 ### 5. Populare Date (Seeding)
-Aplicația include un mecanism de **Seeding** (`SeedData.InitializeAsync` în `Program.cs`) care va popula baza de date cu date inițiale (roluri, useri admin impliciți) la prima rulare.
+Aplicația inițializează rolurile la pornire. Pentru a crea un cont local de administrare la prima pornire, adaugă `SEED_ADMIN_EMAIL` și `SEED_ADMIN_PASSWORD` în fișierul local `.env`. Poți configura opțional conturi de test cu `SEED_EDITOR_EMAIL` și `SEED_EDITOR_PASSWORD`, respectiv `SEED_USER_EMAIL` și `SEED_USER_PASSWORD`. Folosește parole distincte care respectă cerințele ASP.NET Core Identity. Conturile existente își păstrează parola și rolurile.
 
 ### 6. Rulare Aplicație
 Poți rula aplicația folosind comanda:
@@ -84,7 +84,7 @@ Sau, pentru profilul HTTPS:
 dotnet run --launch-profile https
 ```
 
-Accesează aplicația în browser la adresa indicată în consolă (de obicei `https://localhost:7082` sau `http://localhost:5163`).
+Accesează aplicația în browser la adresa indicată în consolă (de obicei `https://localhost:7153` sau `http://localhost:5084`).
 
 ---
 
@@ -94,6 +94,7 @@ Accesează aplicația în browser la adresa indicată în consolă (de obicei `h
 *   **Models/**: Definirea entităților din baza de date (NewsArticle, ApplicationUser, Group, Vote, etc.)
 *   **Views/**: Interfața utilizator (fișiere .cshtml)
 *   **Data/**: Contextul bazei de date (`ApplicationDbContext`) și Migrațiile.
+*   **docs/sql/** (la rădăcina repo-ului): scripturi SQL istorice. Pentru o bază nouă folosește migrațiile EF Core.
 *   **Services/**: Servicii auxiliare (ex. `AiFactCheckService`).
 *   **wwwroot/**: Fișiere statice (CSS, JS, imagini).
 
@@ -105,4 +106,3 @@ Accesează aplicația în browser la adresa indicată în consolă (de obicei `h
 2.  **Explorează**: Vezi articolele publicate pe prima pagină.
 3.  **Publică**: Dacă ai drepturi, folosește opțiunea de a adăuga un articol nou. AI-ul va analiza automat textul.
 4.  **Socializează**: Intră pe profilul altor utilizatori, dă Follow sau alătură-te Grupurilor disponibile.
-
