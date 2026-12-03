@@ -4,13 +4,15 @@ AI Stiri este o aplicație web complexă dezvoltată în **ASP.NET Core MVC (.NE
 
 Aplicația permite utilizatorilor să citească și să publice articole, să interacționeze prin voturi și comentarii, să se organizeze în grupuri și să urmărească activitatea altor utilizatori, totul într-un mediu securizat.
 
+![Pagina principală AI Știri, cu acces la știri și editori](docs/home.webp)
+
 ---
 
 ## 🚀 Funcționalități Principale
 
 ### 1. Sistem de Știri și Articole
 *   **Publicare**: Utilizatorii pot crea și publica articole de știri.
-*   **AI Fact-Checking**: Integrare cu **OpenAI** pentru verificarea veridicității articolelor. Fiecare articol primește un scor de încredere (0-100) generat automat de AI.
+*   **AI Fact-Checking**: Integrare cu **OpenAI** pentru generarea unei estimări orientative de încredere pentru articole. Fiecare articol primește un scor de încredere (0-100) generat automat de AI.
 *   **Sistem de Votare**: Utilizatorii pot vota articolele (Upvote/Downvote), similar cu Reddit.
 *   **Comentarii**: Posibilitatea de a discuta pe baza articolelor.
 
@@ -58,7 +60,7 @@ Proiectul folosește un fișier `.env` pentru a stoca chei secrete (precum cheia
 Creează un fișier numit `.env` în rădăcina proiectului (`ProiectDAW/ProiectDAW/`) și adaugă:
 
 ```env
-OPENAI_API_KEY=cheia_ta_aici
+VITE_OPENAI_API_KEY=cheia_ta_aici
 ```
 *Notă: Ai nevoie de o cheie validă de la OpenAI pentru ca funcția de Fact-Checking să funcționeze.*
 
